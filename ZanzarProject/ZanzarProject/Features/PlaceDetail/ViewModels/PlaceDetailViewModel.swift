@@ -5,6 +5,7 @@ import Observation
 struct EarnedSealPresentation: Equatable, Sendable {
     let placeName: String
     let category: ZanzarPlaceCategory
+    var specialSeal: SpecialSeal?
 }
 
 @Observable
@@ -271,7 +272,11 @@ final class PlaceDetailViewModel {
         guard result.isNewStamp else { return }
         let category = result.sealCategory ?? (detail.category == .unknown ? nil : detail.category)
         guard let category else { return }
-        earnedSealPresentation = EarnedSealPresentation(placeName: detail.displayName, category: category)
+        earnedSealPresentation = EarnedSealPresentation(
+            placeName: detail.displayName,
+            category: category,
+            specialSeal: result.specialSeal
+        )
     }
 
     private func presentCompletedItineraryIfNeeded(result: CheckInResult) {

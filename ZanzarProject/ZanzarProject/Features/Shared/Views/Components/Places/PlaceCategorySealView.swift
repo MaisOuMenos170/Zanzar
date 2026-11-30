@@ -5,9 +5,11 @@ struct PlaceCategorySealView: View {
     let category: ZanzarPlaceCategory
     var state: PlaceCategorySealState = .earned
     var size: CGFloat = 102
+    /// Replaces the category art when the place grants its own stamp.
+    var specialSeal: SpecialSeal?
 
     var body: some View {
-        Image(category.sealImageName)
+        Image(specialSeal?.imageName ?? category.sealImageName)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

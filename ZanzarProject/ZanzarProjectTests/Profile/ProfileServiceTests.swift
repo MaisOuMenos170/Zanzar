@@ -116,6 +116,17 @@ struct ProfileServiceTests {
         #expect(checkIns[2].sealCategory == nil)
     }
 
+    @Test("the special stamp is told apart from the ordinary seal of its category")
+    func mapsSpecialStamp() throws {
+        let json = Self.readmeJSON.replacingOccurrences(of: "stamp_future", with: "stamp_macro")
+
+        let checkIns = try Self.decodeProfile(json).recentCheckIns
+
+        #expect(checkIns[2].specialSeal == .macro)
+        #expect(checkIns[2].sealCategory == .curiosity)
+        #expect(checkIns[0].specialSeal == nil)
+    }
+
     @Test("check-in ids are unique per place and moment")
     func checkInIDsAreUnique() throws {
         let checkIns = try Self.decodeProfile(Self.readmeJSON).recentCheckIns

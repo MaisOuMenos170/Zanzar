@@ -97,6 +97,7 @@ nonisolated struct PlaceDetailOpeningHoursResponse: Decodable, Sendable {
 
 nonisolated struct PlaceDetailZanzarResponse: Decodable, Sendable {
     let category: String
+    let stampId: String?
     let tags: [String]
     let checkInCount: Int
     let impressionCounts: [String: Int]
@@ -104,6 +105,7 @@ nonisolated struct PlaceDetailZanzarResponse: Decodable, Sendable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         category = try container.decode(String.self, forKey: .category)
+        stampId = try container.decodeIfPresent(String.self, forKey: .stampId)
         tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
         checkInCount = try container.decodeIfPresent(Int.self, forKey: .checkInCount) ?? 0
         impressionCounts = try container.decodeIfPresent([String: Int].self, forKey: .impressionCounts) ?? [:]
@@ -111,6 +113,7 @@ nonisolated struct PlaceDetailZanzarResponse: Decodable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case category
+        case stampId
         case tags
         case checkInCount
         case impressionCounts
