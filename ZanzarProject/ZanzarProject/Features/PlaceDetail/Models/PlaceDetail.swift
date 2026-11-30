@@ -25,6 +25,10 @@ nonisolated struct PlaceDetail: Identifiable, Hashable, Sendable {
     var accessibility: PlaceAccessibility?
     /// Set when the place grants its own stamp instead of the category one.
     var specialSeal: SpecialSeal?
+    /// When the signed-in user checked in here, if they did and the server said when.
+    var checkedInAt: Date?
+    /// When the place opens next, only while it is closed and the weekly hours say so.
+    var opensAt: Date?
 
     /// The detail shows only the first few photos; each one is a request when it scrolls into view.
     static let maximumPhotoCount = 5
@@ -130,6 +134,7 @@ nonisolated extension PlaceDetail {
         placeResponse: PlaceDetailAPIResponse,
         mapPlace: MapPlace,
         hasCheckedIn: Bool,
+        checkedInAt: Date? = nil,
         selectedReactionTag: String?,
         userCoordinate: UserCoordinate? = nil,
         now: Date = Date()
@@ -196,7 +201,21 @@ nonisolated extension PlaceDetail {
             selectedReactionTag: selectedReactionTag,
             accessibility: placeResponse.accessibility,
             specialSeal: placeResponse.zanzar.stampId.flatMap(SpecialSeal.init(rawValue:))
+            checkedInAt: hasCheckedIn ? checkedInAt : nil,
+            opensAt: openingHours.isOpen == false
+                ? nextOpening(from: placeResponse.openingHours, now: now)
+                : nil
         )
+    }
+
+    /// The next time the weekly hours open the place, or `nil` when they are missing or it never closes.
+    @MainActor private static func nextOpening(
+        from openingHours: PlaceDetailOpeningHoursResponse?,
+        now: Date
+    ) -> Date? {
+        guard let periods = openingHours?.periods,
+              let hours = OpeningHours(response: PlaceOpeningHoursAPIResponse(periods: periods)) else { return nil }
+        return hours.nextOpening(after: now)
     }
 
     @MainActor private static func openingHoursText(
