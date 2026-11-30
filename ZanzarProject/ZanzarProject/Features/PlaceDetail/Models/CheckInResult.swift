@@ -7,12 +7,17 @@ struct CheckInResult: Equatable, Sendable {
     let totalItinerarySlots: Int?
     let isItineraryCompleted: Bool
 
+    var specialSeal: SpecialSeal? {
+        SpecialSeal(rawValue: stampID)
+    }
+
     var sealCategory: ZanzarPlaceCategory? {
         Self.sealCategory(forStampID: stampID)
     }
 
-    /// The backend names stamps `stamp_<category>` (e.g. `stamp_bar`).
+    /// The backend names stamps `stamp_<category>` (e.g. `stamp_bar`), except the `SpecialSeal` ones.
     static func sealCategory(forStampID stampID: String) -> ZanzarPlaceCategory? {
+        if let special = SpecialSeal(rawValue: stampID) { return special.category }
         let name = stampID.hasPrefix("stamp_") ? String(stampID.dropFirst("stamp_".count)) : stampID
         let category = ZanzarPlaceCategory(rawCategory: name)
         return category == .unknown ? nil : category

@@ -133,17 +133,11 @@ struct RecentCheckInAPIResponse: Decodable, Sendable {
             placeName: placeName,
             date: try Self.parseDate(datetime),
             photoURL: imageUrl.flatMap(PlaceImageAPIResponse.httpsURL),
-            sealCategory: stamp.flatMap { Self.sealCategory(forStampID: $0.stampId) },
-            impressionTag: impressionTag.flatMap(ImpressionTag.init(rawValue:))
+            // An unrecognised stamp yields `nil`: `.unknown` would render the restaurant seal.
+            sealCategory: stamp.flatMap { CheckInResult.sealCategory(forStampID: $0.stampId) },
+            impressionTag: impressionTag.flatMap(ImpressionTag.init(rawValue:)),
+            specialSeal: stamp.flatMap { SpecialSeal(rawValue: $0.stampId) }
         )
-    }
-
-    /// The backend names stamps `stamp_<category>` (e.g. `stamp_bar`); the app's seals are keyed by category.
-    /// An unrecognised stamp yields `nil` because `.unknown` would render the restaurant seal.
-    private static func sealCategory(forStampID stampID: String) -> ZanzarPlaceCategory? {
-        let name = stampID.hasPrefix("stamp_") ? String(stampID.dropFirst("stamp_".count)) : stampID
-        let category = ZanzarPlaceCategory(rawCategory: name)
-        return category == .unknown ? nil : category
     }
 
     private static func parseDate(_ value: String) throws -> Date {

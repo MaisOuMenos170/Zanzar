@@ -1,20 +1,23 @@
 import SwiftUI
 
 struct ProfileSealsSection: View {
-    let categories: [ZanzarPlaceCategory]
+    /// One check-in per distinct seal, newest first.
+    let checkIns: [ProfileCheckIn]
     let onSeeMore: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "profile.sealsSection.title", onSeeMore: onSeeMore)
 
-            if categories.isEmpty {
+            if checkIns.isEmpty {
                 ListEmptyState(message: "profile.sealsSection.empty")
             } else {
                 ScrollView(.horizontal) {
                     HStack(spacing: 8) {
-                        ForEach(categories, id: \.self) { category in
-                            PlaceCategorySealView(category: category, size: 90)
+                        ForEach(checkIns) { checkIn in
+                            if let category = checkIn.sealCategory {
+                                PlaceCategorySealView(category: category, size: 90, specialSeal: checkIn.specialSeal)
+                            }
                         }
                     }
                 }
@@ -26,8 +29,10 @@ struct ProfileSealsSection: View {
     }
 }
 
+#if DEBUG
 #Preview {
-    ProfileSealsSection(categories: [.park, .restaurant, .museum, .tourist, .bar], onSeeMore: {})
+    ProfileSealsSection(checkIns: Profile.preview.recentCheckIns, onSeeMore: {})
         .padding()
         .background(Color.profileBackground)
 }
+#endif

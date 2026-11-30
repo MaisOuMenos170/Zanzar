@@ -8,6 +8,7 @@ nonisolated struct ProfileCheckIn: Identifiable, Hashable {
     let photoURL: URL?
     let sealCategory: ZanzarPlaceCategory?
     let impressionTag: ImpressionTag?
+    var specialSeal: SpecialSeal?
 }
 
 nonisolated extension ProfileCheckIn {
@@ -19,7 +20,8 @@ nonisolated extension ProfileCheckIn {
             date: date,
             photoURL: photoURL,
             sealCategory: sealCategory,
-            impressionTag: impressionTag
+            impressionTag: impressionTag,
+            specialSeal: specialSeal
         )
     }
 
