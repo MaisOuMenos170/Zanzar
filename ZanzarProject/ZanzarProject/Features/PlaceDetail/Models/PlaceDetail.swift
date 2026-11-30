@@ -200,7 +200,7 @@ nonisolated extension PlaceDetail {
             isInActiveItinerary: placeResponse.userContext?.isInActiveItinerary ?? false,
             selectedReactionTag: selectedReactionTag,
             accessibility: placeResponse.accessibility,
-            specialSeal: placeResponse.zanzar.stampId.flatMap(SpecialSeal.init(rawValue:))
+            specialSeal: placeResponse.zanzar.stampId.flatMap(SpecialSeal.init(rawValue:)),
             checkedInAt: hasCheckedIn ? checkedInAt : nil,
             opensAt: openingHours.isOpen == false
                 ? nextOpening(from: placeResponse.openingHours, now: now)
