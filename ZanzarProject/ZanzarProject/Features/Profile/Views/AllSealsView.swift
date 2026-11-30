@@ -4,6 +4,9 @@ struct AllSealsView: View {
     private struct EarnedSeal: Identifiable {
         let id: String
         let category: ZanzarPlaceCategory
+        let specialSeal: SpecialSeal?
+
+        var titleKey: String { specialSeal?.titleKey ?? category.titleKey }
     }
 
     @State private var viewModel = ProfileCheckInsViewModel()
@@ -16,8 +19,9 @@ struct AllSealsView: View {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         return viewModel.checkIns.compactMap { checkIn -> EarnedSeal? in
             guard let category = checkIn.sealCategory, filter.includes(category) else { return nil }
-            guard query.isEmpty || L10n.string(category.titleKey).localizedStandardContains(query) else { return nil }
-            return EarnedSeal(id: checkIn.id, category: category)
+            let seal = EarnedSeal(id: checkIn.id, category: category, specialSeal: checkIn.specialSeal)
+            guard query.isEmpty || L10n.string(seal.titleKey).localizedStandardContains(query) else { return nil }
+            return seal
         }
     }
 
@@ -68,10 +72,10 @@ struct AllSealsView: View {
         } else {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(visibleSeals) { seal in
-                    PlaceCategorySealView(category: seal.category, size: 100)
+                    PlaceCategorySealView(category: seal.category, size: 100, specialSeal: seal.specialSeal)
                         .frame(maxWidth: .infinity)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(Text(LocalizedStringKey(seal.category.titleKey)))
+                        .accessibilityLabel(Text(LocalizedStringKey(seal.titleKey)))
                 }
             }
         }

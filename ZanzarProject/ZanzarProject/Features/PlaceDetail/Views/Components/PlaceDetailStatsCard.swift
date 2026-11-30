@@ -5,6 +5,7 @@ struct PlaceDetailStatsCard: View {
     let category: ZanzarPlaceCategory
     let hasCheckedIn: Bool
     let isInActiveItinerary: Bool
+    let specialSeal: SpecialSeal?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -24,12 +25,14 @@ struct PlaceDetailStatsCard: View {
         totalCheckIns: Int,
         category: ZanzarPlaceCategory,
         hasCheckedIn: Bool,
-        isInActiveItinerary: Bool
+        isInActiveItinerary: Bool,
+        specialSeal: SpecialSeal? = nil
     ) {
         self.totalCheckIns = totalCheckIns
         self.category = category
         self.hasCheckedIn = hasCheckedIn
         self.isInActiveItinerary = isInActiveItinerary
+        self.specialSeal = specialSeal
         _showsEarned = State(initialValue: hasCheckedIn)
         _showsPreview = State(initialValue: !hasCheckedIn)
         _shownCount = State(initialValue: totalCheckIns)
@@ -58,7 +61,13 @@ struct PlaceDetailStatsCard: View {
 
             HStack(spacing: 12) {
                 seal(label: categorySealAccessibilityLabel) { state in
-                    PlaceCategorySealView(category: category, state: state, size: sealSize)
+                    // The special seal is a surprise: until the check-in, the card shows the category one.
+                    PlaceCategorySealView(
+                        category: category,
+                        state: state,
+                        size: sealSize,
+                        specialSeal: state == .earned ? specialSeal : nil
+                    )
                 }
 
                 if isInActiveItinerary {
@@ -172,10 +181,14 @@ struct PlaceDetailStatsCard: View {
     }
 
     private var categorySealAccessibilityLabel: String {
-        if hasCheckedIn {
-            L10n.string("placeDetail.statsCard.sealEarnedAccessibilityLabel", categoryLabel)
-        } else {
+        if !hasCheckedIn {
+            // No mention of a special seal here either, or VoiceOver would give the surprise away.
             L10n.string("placeDetail.statsCard.sealPreviewAccessibilityLabel", categoryLabel)
+        } else if let specialSeal {
+            // A special seal has a full name of its own, so it skips the "Selo de <category>" wording.
+            L10n.string("placeDetail.statsCard.specialSealEarnedAccessibilityLabel", L10n.string(specialSeal.titleKey))
+        } else {
+            L10n.string("placeDetail.statsCard.sealEarnedAccessibilityLabel", categoryLabel)
         }
     }
 

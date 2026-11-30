@@ -23,6 +23,8 @@ nonisolated struct PlaceDetail: Identifiable, Hashable, Sendable {
     var selectedReactionTag: String?
     /// What a source confirms about the place's accessibility. Nil means "not checked yet", not "not accessible".
     var accessibility: PlaceAccessibility?
+    /// Set when the place grants its own stamp instead of the category one.
+    var specialSeal: SpecialSeal?
     /// When the signed-in user checked in here, if they did and the server said when.
     var checkedInAt: Date?
     /// When the place opens next, only while it is closed and the weekly hours say so.
@@ -198,6 +200,7 @@ nonisolated extension PlaceDetail {
             isInActiveItinerary: placeResponse.userContext?.isInActiveItinerary ?? false,
             selectedReactionTag: selectedReactionTag,
             accessibility: placeResponse.accessibility,
+            specialSeal: placeResponse.zanzar.stampId.flatMap(SpecialSeal.init(rawValue:))
             checkedInAt: hasCheckedIn ? checkedInAt : nil,
             opensAt: openingHours.isOpen == false
                 ? nextOpening(from: placeResponse.openingHours, now: now)

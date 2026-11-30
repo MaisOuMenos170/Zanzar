@@ -230,7 +230,7 @@ struct ProfileView: View {
                 )
             }
             ProfileSealsSection(
-                categories: earnedSealCategories(in: profile),
+                checkIns: checkInsWithDistinctSeals(in: profile),
                 onSeeMore: { coordinator.push(.allSeals) }
             )
             ProfileRecentCheckInsSection(
@@ -240,11 +240,14 @@ struct ProfileView: View {
         }
     }
 
-    private func earnedSealCategories(in profile: Profile) -> [ZanzarPlaceCategory] {
-        var seen: Set<ZanzarPlaceCategory> = []
+    private func checkInsWithDistinctSeals(in profile: Profile) -> [ProfileCheckIn] {
+        var seen: Set<String> = []
         return profile.recentCheckIns
-            .compactMap(\.sealCategory)
-            .filter { seen.insert($0).inserted }
+            .filter { checkIn in
+                // A special seal does not merge with the ordinary seal of its category.
+                guard let key = checkIn.specialSeal?.rawValue ?? checkIn.sealCategory?.rawValue else { return false }
+                return seen.insert(key).inserted
+            }
             .prefix(sealsPreviewCount)
             .map { $0 }
     }

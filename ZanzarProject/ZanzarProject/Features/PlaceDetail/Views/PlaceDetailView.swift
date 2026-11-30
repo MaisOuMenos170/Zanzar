@@ -154,6 +154,7 @@ struct PlaceDetailView: View {
                 SealEarnedAlertView(
                     placeName: presentation.placeName,
                     category: presentation.category,
+                    specialSeal: presentation.specialSeal,
                     onAccept: viewModel.dismissEarnedSealAlert
                 )
                 .transition(.opacity)
@@ -362,7 +363,8 @@ struct PlaceDetailView: View {
                 totalCheckIns: detail.totalCheckIns,
                 category: detail.category,
                 hasCheckedIn: detail.hasCheckedIn,
-                isInActiveItinerary: detail.isInActiveItinerary
+                isInActiveItinerary: detail.isInActiveItinerary,
+                specialSeal: detail.specialSeal
             )
             .entrance(contentShown, order: 2)
         }

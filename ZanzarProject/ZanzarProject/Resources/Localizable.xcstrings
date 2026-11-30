@@ -4,6 +4,40 @@
     "" : {
 
     },
+    "placeDetail.statsCard.specialSealEarnedAccessibilityLabel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ earned"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ conquistado"
+          }
+        }
+      }
+    },
+    "seal.macro.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Macro seal"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selo Macro"
+          }
+        }
+      }
+    },
     "“%@”" : {
 
     },

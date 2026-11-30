@@ -85,7 +85,7 @@ struct ProfileCheckInCard: View {
     @ViewBuilder
     private func seal(size: CGFloat) -> some View {
         if let category = checkIn.sealCategory {
-            PlaceCategorySealView(category: category, size: size)
+            PlaceCategorySealView(category: category, size: size, specialSeal: checkIn.specialSeal)
         } else {
             Circle()
                 .fill(Color.brandNeutral50.opacity(0.4))

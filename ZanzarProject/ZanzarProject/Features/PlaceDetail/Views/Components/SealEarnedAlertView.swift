@@ -3,6 +3,7 @@ import SwiftUI
 struct SealEarnedAlertView: View {
     let placeName: String
     let category: ZanzarPlaceCategory
+    var specialSeal: SpecialSeal?
     let onAccept: () -> Void
 
     @AccessibilityFocusState private var isAcceptFocused: Bool
@@ -30,7 +31,7 @@ struct SealEarnedAlertView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                    PlaceCategorySealView(category: category, state: .earned, size: 120)
+                    PlaceCategorySealView(category: category, state: .earned, size: 120, specialSeal: specialSeal)
                         .paperStampPress(phase: phase, role: .mark)
 
                     Button("placeDetail.sealEarnedAlert.acceptButton.title", action: onAccept)
