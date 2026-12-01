@@ -161,7 +161,7 @@ O script escreve `ZANZAR_API_BASE_URL` em `ZanzarProject/Config.xcconfig`. Rebui
     <td align="center" width="200">
       <b>Luiza Gomide</b><br>
       Designer<br>
-      <a href="https://www.linkedin.com/in/luizagomide/">LinkedIn</a>
+      <a href="https://www.luizagomide.com">Portfólio</a> · <a href="https://www.linkedin.com/in/luizagomide/">LinkedIn</a>
     </td>
   </tr>
 </table>
