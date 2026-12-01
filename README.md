@@ -1,127 +1,180 @@
-# Zanzar
+<div align="center">
 
-App Structure
+# Lero
 
-```swift
-ZanzarProject/ZanzarProject/
-  App/                          ContentView.swift, MyApp.swift (@main)
-  Features/<FeatureName>/
-    API/
-      <FeatureName>Service.swift     protocol + impl + Request/Response
-    Models/
-      <FeatureName>.swift            domain model(s) the View/ViewModel use
-    Views/
-      <FeatureName>View.swift
-      Components/                   extracted subviews for this feature only
-    ViewModels/
-      <FeatureName>ViewModel.swift
-  Coordinator/
-    AppCoordinator.swift         @Observable, owns the NavigationPath
-    Routes.swift                 Route enum
-  Extensions/                    cross-feature Swift/SwiftUI extensions
-  Utils/
-    NetworkClient.swift          the one shared network client
-  Resources/
-    Assets.xcassets               images, colors, icons
-    Localizable.xcstrings         all user-facing strings, en + pt-BR
-ZanzarProjectTests/<FeatureName>/
-  <FeatureName>ViewModelTests.swift
-```
+**O passaporte de Curitiba: descubra lugares, faça check-in e colecione selos.**
 
-Database
-<img width="4394" height="3461" alt="Database" src="https://github.com/user-attachments/assets/a43711c3-a14e-4cfe-bc80-4c60740045f2" />
+![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
+![iOS](https://img.shields.io/badge/iOS_26-000000?style=for-the-badge&logo=apple&logoColor=white)
+![License](https://img.shields.io/github/license/MaisOuMenos170/Zanzar?style=for-the-badge)
 
-## Desenvolvimento local — API via Cloudflare Tunnel
+[Site](https://lero.social) · [Suporte](https://lero.social/suporte) · [Política de privacidade](https://lero.social/privacidade)
 
-Quando você testa o app no **simulador**, o backend em `http://127.0.0.1:3000` funciona direto. No **iPhone físico**, o aparelho não enxerga o `localhost` do Mac — aí entra o [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/): ele expõe o backend local com uma URL pública temporária (`*.trycloudflare.com`).
+</div>
 
-O script `scripts/update-api-tunnel-url.sh` grava essa URL no projeto Xcode (configuração **Debug**), para o app saber onde chamar a API.
+<p align="center">
+  <img src="docs/app-store-screenshots/pt-BR-1206x2622/1-carimbe-curitiba.png" width="19%" alt="Passaporte do Lero com carimbo">
+  <img src="docs/app-store-screenshots/pt-BR-1206x2622/2-crie-seu-personagem.png" width="19%" alt="Criação do personagem">
+  <img src="docs/app-store-screenshots/pt-BR-1206x2622/3-check-in-selos.png" width="19%" alt="Check-in no Jardim Botânico">
+  <img src="docs/app-store-screenshots/pt-BR-1206x2622/4-roteiros.png" width="19%" alt="Roteiros pela cidade">
+  <img src="docs/app-store-screenshots/pt-BR-1206x2622/5-reacoes.png" width="19%" alt="Avaliação do lugar com carinhas">
+</p>
+
+## Sobre
+
+Lero é um app iOS que incentiva a descoberta de lugares de Curitiba de forma genuína, interativa e divertida. Você cria seu personagem, ganha um passaporte e carimba cada lugar que visita. Cada check-in rende um selo.
+
+## Funcionalidades
+
+- **Mapa e busca.** Encontre lugares por nome, apelido, endereço ou categoria, do mais perto para o mais longe.
+- **Check-in com selos.** O app confere a distância antes de confirmar e avisa quando você está longe. Cada lugar tem seu selo, e há selos especiais, como o do Auditório John Henry Newman.
+- **Passaporte e personagem.** Monte seu avatar e acompanhe os selos colecionados no perfil.
+- **Roteiros.** Siga roteiros temáticos pela cidade, com paradas, rota e progresso. Há roteiros pensados para acessibilidade.
+- **Reações e fotos.** Avalie o lugar com carinhas e envie fotos, com crédito de autoria e moderação.
+- **Sugestão de lugares.** Proponha um lugar novo. O backend valida a área e o tipo, e uma pessoa revisa os casos de dúvida.
+- **Lugares salvos, alertas de proximidade e compartilhamento.** Inclui widget com a próxima parada do roteiro e extensão na folha de compartilhar.
+- **Conta.** Cadastro por e-mail, Sign in with Apple e recuperação de senha por código.
+
+## Primeiros passos
 
 ### Pré-requisitos
 
-| Ferramenta | Para quê |
+| Ferramenta | Versão |
 |---|---|
-| [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/) | Criar o túnel `trycloudflare.com` |
-| Python 3 | O script usa `python3` para editar o `project.pbxproj` |
-| Backend rodando | `ZanzarBackend` em execução (porta `3000` por padrão) |
+| macOS com Xcode | 27.1 |
+| iOS (alvo) | 26.0 |
+| [LeroBackend](https://github.com/MaisOuMenos170/ZanzarBackend) | rodando na porta `3000` |
 
-Instalar o `cloudflared` no macOS (Homebrew):
+O app não tem dependências de terceiros (nenhum Swift Package).
+
+### Rodar no simulador
+
+```bash
+git clone https://github.com/MaisOuMenos170/Zanzar.git
+cd Zanzar
+open ZanzarProject/ZanzarProject.xcodeproj
+```
+
+Escolha o scheme `ZanzarProject` e rode com ⌘R. Com `ZANZAR_API_BASE_URL` vazia no Debug, o app usa `http://127.0.0.1:3000`. Para outra URL, copie `ZanzarProject/Config.xcconfig.example` para `ZanzarProject/Config.xcconfig` (ignorado pelo git) e preencha o valor.
+
+### Testes
+
+```bash
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+xcodebuild test -project ZanzarProject/ZanzarProject.xcodeproj -scheme ZanzarProject \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+Os testes usam Swift Testing, com fakes em `ZanzarProjectTests/TestHelpers/`. O lint roda com `swiftlint lint`.
+
+## Arquitetura
+
+SwiftUI com MVVM-C: `@Observable` nos ViewModels e um `AppCoordinator` dono do `NavigationPath`. Uma feature é uma pasta, e a View só fala com o ViewModel, que só fala com o `*Servicing` (protocolo) da feature.
+
+```text
+ZanzarProject/ZanzarProject/
+  App/            MyApp (@main), ContentView, MainTabView
+  Coordinator/    AppCoordinator, Routes
+  Features/<X>/   API/ (Service + DTOs), Models/, ViewModels/, Views/(Components/)
+  Utils/          AppLog, AppLanguage, AppNotification, DataFreshness
+  Resources/      Assets.xcassets, Localizable.xcstrings
+ZanzarProject/ZanzarWidget/   widget do próximo lugar do roteiro
+ZanzarProject/ZanzarShare/    extensão de compartilhamento
+ZanzarProject/ZanzarProjectTests/<Feature>/
+scripts/          utilitários de build, TestFlight e túnel da API
+docs/             documentação do projeto
+```
+
+- **Rede:** `URLSessionNetworkClient`, com tokens no Keychain e refresh automático no 401.
+- **Textos:** `Localizable.xcstrings` (en e pt-BR), lidos por `L10n.string(...)`. O app é sempre pt-BR, de propósito.
+- **Backend:** API Express com MongoDB, em repositório separado. Veja [docs/APP-BACKEND.md](docs/APP-BACKEND.md) para endpoints e contratos.
+
+<details>
+<summary>Modelo do banco de dados</summary>
+
+<img width="4394" height="3461" alt="Database" src="https://github.com/user-attachments/assets/a43711c3-a14e-4cfe-bc80-4c60740045f2" />
+
+</details>
+
+## Desenvolvimento local no iPhone físico
+
+No simulador, o backend em `http://127.0.0.1:3000` funciona direto. O iPhone físico não enxerga o `localhost` do Mac, então o backend local precisa de um [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/do-more-with-tunnels/trycloudflare/) (URL pública temporária `*.trycloudflare.com`).
 
 ```bash
 brew install cloudflared
 ```
 
-### Fluxo recomendado (automático)
-
-O repositório `ZanzarBackend` tem um script que sobe o túnel **e** chama o `update-api-tunnel-url.sh` por você:
+O repositório `ZanzarBackend` tem um script que sobe o túnel e chama `scripts/update-api-tunnel-url.sh` por você:
 
 ```bash
 # Terminal 1 — backend
-cd ../ZanzarBackend
-npm install
-npm run dev
+cd ../ZanzarBackend && npm install && npm run dev
 
 # Terminal 2 — túnel + atualização da URL no app
-cd ../ZanzarBackend
-./scripts/dev-tunnel.sh
+cd ../ZanzarBackend && ./scripts/dev-tunnel.sh
 ```
 
-O `dev-tunnel.sh`:
-
-1. Inicia `cloudflared tunnel --url http://127.0.0.1:3000`
-2. Lê a URL gerada (ex.: `https://invest-plaza-assessed-lived.trycloudflare.com`)
-3. Executa `../Zanzar/scripts/update-api-tunnel-url.sh <url>`
-4. Mantém o túnel aberto até você pressionar `Ctrl+C`
-
-### Fluxo manual (só o script do app)
-
-Use quando você já tem a URL do túnel (por exemplo, subiu o `cloudflared` em outro terminal):
+Se você já tem a URL de um túnel, grave-a direto a partir da raiz deste repositório:
 
 ```bash
-# Terminal 1 — backend
-cd ../ZanzarBackend
-npm run dev
-
-# Terminal 2 — túnel (anote a URL que aparecer no log)
-cloudflared tunnel --url http://127.0.0.1:3000
-
-# Terminal 3 — atualizar o app (a partir da raiz do Zanzar)
 ./scripts/update-api-tunnel-url.sh https://sua-url-aqui.trycloudflare.com
 ```
 
-**Exemplo:**
+O script escreve `ZANZAR_API_BASE_URL` em `ZanzarProject/Config.xcconfig`. Rebuild o app (⌘B) e teste o túnel com `curl https://sua-url-aqui.trycloudflare.com/health`.
 
-```bash
-./scripts/update-api-tunnel-url.sh https://invest-plaza-assessed-lived.trycloudflare.com
-```
+- A URL muda toda vez que o `cloudflared` reinicia. Rode o script de novo.
+- `ZanzarBackend` e `Zanzar` devem ficar no mesmo diretório pai, porque o `dev-tunnel.sh` resolve o caminho relativo entre eles.
+- Builds Release não usam o túnel. Eles leem `ZanzarProject/Config.Release.xcconfig`.
 
-Saída esperada:
+## Documentação
 
-```text
-Updated ZANZAR_API_BASE_URL in Config.xcconfig -> https://invest-plaza-assessed-lived.trycloudflare.com
-```
+| Documento | Assunto |
+|---|---|
+| [APP-BACKEND.md](docs/APP-BACKEND.md) | Como o app e o backend se conectam |
 
-### O que o script altera
+## Equipe
 
-O script escreve `ZANZAR_API_BASE_URL` em `ZanzarProject/Config.xcconfig` (arquivo local, ignorado pelo git; veja `Config.xcconfig.example`). O `ZanzarProject/Info.plist` expõe esse valor como `ZanzarAPIBaseURL`, e em runtime `APIConfiguration.baseURL` o lê de lá. Chaves customizadas não funcionam via `INFOPLIST_KEY_*`, por isso o `Info.plist` separado.
+### Design
 
-> Builds **Release** não usam essa URL de túnel. Eles leem `ZanzarProject/Config.Release.xcconfig`, que aponta para `https://zanzarbackend-development.up.railway.app`.
+<table>
+  <tr>
+    <td align="center" width="200">
+      <b>Juliana Segalla</b><br>
+      Designer<br>
+      <a href="https://www.linkedin.com/in/julianasegalla/">LinkedIn</a>
+    </td>
+    <td align="center" width="200">
+      <b>Mirela Proença</b><br>
+      Designer<br>
+      <a href="https://www.mirelaproenca.com">Portfólio</a> · <a href="https://www.linkedin.com/in/mirela-proença-63314328a/">LinkedIn</a>
+    </td>
+    <td align="center" width="200">
+      <b>Luiza Gomide</b><br>
+      Designer<br>
+      <a href="https://www.linkedin.com/in/luizagomide/">LinkedIn</a>
+    </td>
+  </tr>
+</table>
 
-### Depois de rodar o script
+### Desenvolvimento
 
-1. **Rebuild** o app no Xcode (⌘B) ou rode de novo (⌘R) — o Xcode precisa regenerar o Info.plist com a URL nova.
-2. Teste se o túnel responde:
+<table>
+  <tr>
+    <td align="center" width="200">
+      <b>Tiago Prestes</b><br>
+      Programador<br>
+      <a href="https://github.com/bptiago">GitHub</a> · <a href="https://www.linkedin.com/in/bptiago/">LinkedIn</a>
+    </td>
+    <td align="center" width="200">
+      <b>Lucas Dal Pra</b><br>
+      Programador<br>
+      <a href="https://github.com/DalPra0">GitHub</a> · <a href="https://www.linkedin.com/in/lucas-dal-pra-2115692b6/">LinkedIn</a>
+    </td>
+  </tr>
+</table>
 
-   ```bash
-   curl https://sua-url-aqui.trycloudflare.com/health
-   ```
+## Licença
 
-3. Abra o app no dispositivo e faça login / signup normalmente.
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE).
 
-### Observações importantes
-
-- **URL efêmera** — cada vez que o `cloudflared` reinicia, a URL muda. Rode o script de novo (ou use `dev-tunnel.sh`) sempre que subir um túnel novo.
-- **Local** — o valor fica no `Config.xcconfig` (não versionado) e vale para Debug e Release; defina a URL de produção separadamente antes de um build Release.
-- **Dois repositórios** — `ZanzarBackend` e `Zanzar` devem estar no mesmo diretório pai (ex.: `~/projetos/ZanzarBackend` e `~/projetos/Zanzar`), pois o `dev-tunnel.sh` resolve o caminho relativo entre eles.
-- **Simulador sem túnel** — se `ZANZAR_API_BASE_URL` estiver vazia em Debug, o app usa fallback `http://127.0.0.1:3000` (ver `APIConfiguration.swift`).
-- 
+A foto do Jardim Botânico nas capturas de tela é de Halley Pacheco de Oliveira, sob CC BY-SA 3.0 (Wikimedia Commons).
