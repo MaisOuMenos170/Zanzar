@@ -8,6 +8,16 @@
 ![iOS](https://img.shields.io/badge/iOS_26-000000?style=for-the-badge&logo=apple&logoColor=white)
 ![License](https://img.shields.io/github/license/MaisOuMenos170/Zanzar?style=for-the-badge)
 
+<br>
+
+<a href="https://apps.apple.com/br/app/lero-descubra-lugares/id6821126406">
+  <img src="https://img.shields.io/badge/Baixar_na_App_Store-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" height="48" alt="Baixar o Lero na App Store">
+</a>
+
+Disponível para iPhone · iOS 26 ou superior
+
+<br>
+
 [Site](https://lero.social) · [Suporte](https://lero.social/suporte) · [Política de privacidade](https://lero.social/privacidade)
 
 </div>
@@ -90,9 +100,9 @@ docs/             documentação do projeto
 - **Backend:** API Express com MongoDB, em repositório separado. Veja [docs/APP-BACKEND.md](docs/APP-BACKEND.md) para endpoints e contratos.
 
 <details>
-<summary>Modelo do banco de dados</summary>
+<summary>Modelo do banco de dados inicial</summary>
 
-<img width="4394" height="3461" alt="Database" src="https://github.com/user-attachments/assets/a43711c3-a14e-4cfe-bc80-4c60740045f2" />
+<img width="780" height="520" alt="Database" src="https://github.com/user-attachments/assets/a43711c3-a14e-4cfe-bc80-4c60740045f2" />
 
 </details>
 
