@@ -6,7 +6,7 @@
 
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS_26-000000?style=for-the-badge&logo=apple&logoColor=white)
-![License](https://img.shields.io/github/license/MaisOuMenos170/Zanzar?style=for-the-badge)
+![License](https://img.shields.io/github/license/MaisOuMenos170/LeroApp?style=for-the-badge)
 
 <br>
 
@@ -53,15 +53,15 @@ Lero é um app iOS que incentiva a descoberta de lugares de Curitiba de forma ge
 |---|---|
 | macOS com Xcode | 27.1 |
 | iOS (alvo) | 26.0 |
-| [LeroBackend](https://github.com/MaisOuMenos170/ZanzarBackend) | rodando na porta `3000` |
+| [LeroBackend](https://github.com/MaisOuMenos170/LeroBackend) | rodando na porta `3000` |
 
 O app não tem dependências de terceiros (nenhum Swift Package).
 
 ### Rodar no simulador
 
 ```bash
-git clone https://github.com/MaisOuMenos170/Zanzar.git
-cd Zanzar
+git clone https://github.com/MaisOuMenos170/LeroApp.git
+cd LeroApp
 open ZanzarProject/ZanzarProject.xcodeproj
 ```
 
@@ -114,17 +114,17 @@ No simulador, o backend em `http://127.0.0.1:3000` funciona direto. O iPhone fí
 brew install cloudflared
 ```
 
-O repositório `ZanzarBackend` tem um script que sobe o túnel e chama `scripts/update-api-tunnel-url.sh` por você:
+Com o [LeroBackend](https://github.com/MaisOuMenos170/LeroBackend) rodando, abra o túnel e grave a URL gerada no app:
 
 ```bash
 # Terminal 1 — backend
-cd ../ZanzarBackend && npm install && npm run dev
+cd ../LeroBackend && npm install && npm run dev
 
-# Terminal 2 — túnel + atualização da URL no app
-cd ../ZanzarBackend && ./scripts/dev-tunnel.sh
+# Terminal 2 — túnel (copie a URL https://*.trycloudflare.com que aparecer)
+cloudflared tunnel --url http://127.0.0.1:3000
 ```
 
-Se você já tem a URL de um túnel, grave-a direto a partir da raiz deste repositório:
+Com a URL em mãos, grave-a a partir da raiz deste repositório:
 
 ```bash
 ./scripts/update-api-tunnel-url.sh https://sua-url-aqui.trycloudflare.com
@@ -133,14 +133,21 @@ Se você já tem a URL de um túnel, grave-a direto a partir da raiz deste repos
 O script escreve `ZANZAR_API_BASE_URL` em `ZanzarProject/Config.xcconfig`. Rebuild o app (⌘B) e teste o túnel com `curl https://sua-url-aqui.trycloudflare.com/health`.
 
 - A URL muda toda vez que o `cloudflared` reinicia. Rode o script de novo.
-- `ZanzarBackend` e `Zanzar` devem ficar no mesmo diretório pai, porque o `dev-tunnel.sh` resolve o caminho relativo entre eles.
 - Builds Release não usam o túnel. Eles leem `ZanzarProject/Config.Release.xcconfig`.
 
 ## Documentação
 
 | Documento | Assunto |
 |---|---|
-| [APP-BACKEND.md](docs/APP-BACKEND.md) | Como o app e o backend se conectam |
+| [APP-BACKEND.md](docs/APP-BACKEND.md) | Como o app e o backend se relacionam |
+| [app-store-release.md](docs/app-store-release.md) | Envio para a App Store: o que foi feito e o que falta |
+| [politica-de-privacidade.md](docs/politica-de-privacidade.md) | Política de privacidade |
+| [acessibilidade-dos-lugares.md](docs/acessibilidade-dos-lugares.md) | Acessibilidade dos 80 lugares do catálogo |
+| [roteiros-acessiveis.md](docs/roteiros-acessiveis.md) | Roteiros acessíveis de Curitiba (rascunho para validar) |
+| [fotos-de-usuario-decisao.md](docs/fotos-de-usuario-decisao.md) | Fotos de usuário: storage, moderação e regras |
+| [metodos-de-fotos.md](docs/metodos-de-fotos.md) | Fotos dos lugares: métodos testados numa amostra |
+| [AUDITORIA-COMPLETA-2026-11-26.md](docs/AUDITORIA-COMPLETA-2026-11-26.md) | Auditoria do app × Figma e caça a bugs |
+| [TESTES-PENDENTES.md](docs/TESTES-PENDENTES.md) | Testes que ficaram para o final |
 
 ## Equipe
 
